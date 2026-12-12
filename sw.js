@@ -1,4 +1,4 @@
-const CACHE_NAME = "bentodeep-v6";
+const CACHE_NAME = "bentodeep-v7";
 const ASSETS = [
   "./",
   "./index.html",
