@@ -1279,4 +1279,133 @@ button {
     margin-top: -148px;
   }
 }
+/* ==================== FIX MÓVIL: OVERFLOW, NAV Y TEXTOS ==================== */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.app-shell,
+.view,
+.bento-panel,
+.catalog-item,
+.saved-card,
+.inspector-main,
+.inspector-preview {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* Evita cortes bruscos en portadas con títulos largos */
+.book-cover-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.book-cover-author {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.flashcard-face {
+  overflow-y: auto;
+}
+
+.toast {
+  max-width: calc(100vw - 32px);
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
+}
+
+@media (max-width: 768px) {
+  /* CRÍTICO: quitar backdrop-filter en .topbar para que .main-nav fixed ancle al fondo real */
+  .topbar {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--surface);
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .brand {
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .brand-name {
+    font-size: 0.94rem;
+    white-space: nowrap;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .streak-pill {
+    padding: 5px 8px;
+    font-size: 0.7rem;
+  }
+
+  .icon-btn, .circle-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .stage-header,
+  .section-head {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .recall-filters {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .catalog-grid,
+  .saved-ideas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .book-cover {
+    padding: 15px 14px 14px 20px;
+  }
+
+  .book-cover-title {
+    font-size: 1.02rem;
+    line-height: 1.16;
+    margin-top: 8px;
+  }
+
+  .book-cover-rule {
+    margin: 7px 0;
+  }
+
+  .inspector-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .inspector-actions .btn-primary,
+  .inspector-actions .btn-secondary {
+    padding: 10px 10px;
+    font-size: 0.82rem;
+  }
+
+  .nav-badge {
+    right: 10px;
+  }
+
+  .fc-question {
+    font-size: 1.25rem;
+  }
+}
 
