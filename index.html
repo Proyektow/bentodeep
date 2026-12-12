@@ -2,9 +2,11 @@
 <html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0F1110" />
-  <meta name="description" content="BentoDeep — Librería virtual local-first de ideas clave, audio narrado y repaso activo." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="BentoDeep — Librería virtual 3D local-first de ideas largas, audio narrado y repaso activo." />
   <title>BentoDeep — Librería de Ideas</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,6 +15,26 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- ANIMACIÓN DE ENTRADA: LIBROS VOLANDO 3D -->
+  <div class="intro-splash" id="introSplash" aria-hidden="true">
+    <div class="intro-stage">
+      <div class="flying-book fb-1" style="--c:#2E6F56"></div>
+      <div class="flying-book fb-2" style="--c:#E06D3B"></div>
+      <div class="flying-book fb-3" style="--c:#3D5A80"></div>
+      <div class="flying-book fb-4" style="--c:#7A6A4F"></div>
+      <div class="flying-book fb-5" style="--c:#8C3B3B"></div>
+      <div class="flying-book fb-6" style="--c:#2D6A6A"></div>
+      <div class="intro-brand">
+        <div class="brand-mark intro-mark">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <span class="intro-title">BentoDeep</span>
+        <span class="intro-sub">TU LIBRERÍA DE IDEAS</span>
+      </div>
+    </div>
+    <button class="intro-skip" id="skipIntroBtn">Tocar para entrar</button>
+  </div>
+
   <div class="app-shell">
     <!-- Barra superior Bento -->
     <header class="topbar">
@@ -47,7 +69,7 @@
       </nav>
 
       <div class="topbar-actions">
-        <div class="streak-pill" id="streakPill" title="Ideas leídas hoy (puedes ocultarlo en Ajustes)">
+        <div class="streak-pill" id="streakPill" title="Ideas leídas hoy">
           <span class="streak-dot"></span>
           <span id="streakLabel">0 hoy</span>
         </div>
@@ -65,7 +87,7 @@
       <section class="bento-controls">
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" id="searchInput" placeholder="Buscar libro, autor, concepto o tema..." autocomplete="off" />
+          <input type="search" id="searchInput" placeholder="Buscar libro, autor, hábito o concepto..." autocomplete="off" />
           <span class="kbd-hint">/</span>
         </div>
         <div class="topics-rail" id="topicsRail" role="tablist" aria-label="Filtrar por tema"></div>
@@ -76,7 +98,7 @@
         <div class="stage-header">
           <div>
             <span class="eyebrow">LIBRERÍA VIRTUAL</span>
-            <h1 class="stage-title" id="stageCounter">18 volúmenes disponibles</h1>
+            <h1 class="stage-title" id="stageCounter">Volúmenes disponibles</h1>
           </div>
           <div class="stage-nav">
             <button class="circle-btn" id="prevBookBtn" aria-label="Libro anterior">
@@ -93,22 +115,23 @@
           <div class="shelf-track" id="shelfTrack"></div>
           <div class="shelf-ledge" aria-hidden="true"></div>
         </div>
+        <div class="swipe-hint-mobile">Desliza para pasar de libro · Toca la portada central para leer</div>
 
         <!-- Inspector Bento del libro seleccionado -->
         <div class="inspector-grid" id="bookInspector"></div>
       </section>
 
-      <!-- Catálogo completo en cuadrícula -->
+      <!-- Catálogo completo -->
       <section class="catalog-section">
         <div class="section-head">
           <h2>Estantería completa</h2>
-          <span class="muted-meta" id="catalogMeta">Haz clic en cualquier lomo o portada para enfocarlo</span>
+          <span class="muted-meta" id="catalogMeta">Toca cualquier volumen para enfocarlo</span>
         </div>
         <div class="catalog-grid" id="catalogGrid"></div>
       </section>
     </main>
 
-    <!-- VISTA 2: MIS STASHES (COLECCIONES) -->
+    <!-- VISTA 2: MIS STASHES -->
     <main class="view" id="view-stashes">
       <div class="bento-split">
         <aside class="bento-panel stash-sidebar">
@@ -137,7 +160,7 @@
       </div>
     </main>
 
-    <!-- VISTA 3: REPASO ACTIVO (FLASHCARDS 3D) -->
+    <!-- VISTA 3: REPASO ACTIVO -->
     <main class="view" id="view-repaso">
       <section class="bento-panel recall-container">
         <div class="section-head">
@@ -159,7 +182,7 @@
             <div class="flashcard-face flashcard-front">
               <div class="fc-meta" id="fcFrontMeta"></div>
               <h3 class="fc-question" id="fcQuestion">Cargando pregunta...</h3>
-              <span class="fc-hint">Haz clic en la tarjeta o pulsa Espacio para girar</span>
+              <span class="fc-hint">Toca la tarjeta o pulsa Espacio para girar</span>
             </div>
             <div class="flashcard-face flashcard-back">
               <div class="fc-meta" id="fcBackMeta"></div>
@@ -177,24 +200,24 @@
       </section>
     </main>
 
-    <!-- VISTA 4: ESTUDIO (CREAR LIBROS E IMPORTAR/EXPORTAR) -->
+    <!-- VISTA 4: ESTUDIO -->
     <main class="view" id="view-crear">
       <div class="studio-grid">
         <section class="bento-panel">
           <span class="eyebrow">EDITOR LOCAL</span>
           <h2>Añadir libro e ideas propias</h2>
-          <p class="muted-meta" style="margin-bottom: 1.25rem;">
-            Crea resúmenes de libros físicos, artículos o apuntes propios. Se guardan permanentemente en tu navegador.
+          <p class="muted-meta" style="margin-bottom: 1.1rem;">
+            Crea resúmenes extensos y prácticos. Se guardan permanentemente en tu dispositivo.
           </p>
           <form id="createBookForm" class="form-stack">
             <div class="form-row">
               <label>
-                <span>Título del libro o fuente</span>
-                <input type="text" id="newBookTitle" required placeholder="Ej: El arte de pensar con claridad" />
+                <span>Título del libro</span>
+                <input type="text" id="newBookTitle" required placeholder="Ej: Hábitos Atómicos" />
               </label>
               <label>
                 <span>Autor</span>
-                <input type="text" id="newBookAuthor" required placeholder="Ej: Rolf Dobelli" />
+                <input type="text" id="newBookAuthor" required placeholder="Ej: James Clear" />
               </label>
             </div>
             <div class="form-row">
@@ -206,6 +229,8 @@
                 <span>Año</span>
                 <input type="number" id="newBookYear" value="2026" min="1400" max="2100" />
               </label>
+            </div>
+            <div class="form-row">
               <label>
                 <span>Color de portada</span>
                 <select id="newBookAccent" class="select-input">
@@ -217,29 +242,48 @@
                   <option value="#4A5568">Grafito Acero</option>
                 </select>
               </label>
+              <label>
+                <span>Arte de portada</span>
+                <select id="newBookPattern" class="select-input">
+                  <option value="arch">Arcos arquitectónicos</option>
+                  <option value="orbit">Órbitas</option>
+                  <option value="bauhaus">Bauhaus</option>
+                  <option value="waves">Ondas</option>
+                  <option value="prism">Prisma</option>
+                  <option value="grid">Retícula</option>
+                  <option value="rays">Rayos</option>
+                  <option value="topo">Topografía</option>
+                  <option value="steps">Escalones</option>
+                  <option value="rings">Anillos</option>
+                </select>
+              </label>
             </div>
             <label>
               <span>Sinopsis breve</span>
-              <textarea id="newBookSummary" rows="2" required placeholder="¿Qué problema resuelve este libro en dos líneas?"></textarea>
+              <textarea id="newBookSummary" rows="2" required placeholder="¿Qué problema cotidiano resuelve este libro?"></textarea>
             </label>
 
             <div class="divider"></div>
             <span class="eyebrow">PRIMERA IDEA CLAVE</span>
             <label>
               <span>Titular de la idea</span>
-              <input type="text" id="newIdeaTitle" required placeholder="Ej: El sesgo de supervivencia distorsiona el éxito" />
+              <input type="text" id="newIdeaTitle" required placeholder="Ej: Diseña tu entorno en lugar de depender de la fuerza de voluntad" />
             </label>
             <label>
-              <span>Desarrollo</span>
-              <textarea id="newIdeaBody" rows="3" required placeholder="Explica la idea con rigor y sin relleno..."></textarea>
+              <span>Desarrollo extenso (separa párrafos con Enter)</span>
+              <textarea id="newIdeaBody" rows="4" required placeholder="Explica el concepto en profundidad..."></textarea>
             </label>
             <label>
-              <span>Puntos accionables (uno por línea)</span>
-              <textarea id="newIdeaBullets" rows="3" placeholder="Analiza los proyectos que fallaron, no solo los ganadores&#10;Pregunta siempre qué datos faltan en la muestra"></textarea>
+              <span>En tu día a día (aplicación concreta hoy)</span>
+              <textarea id="newIdeaDaily" rows="2" placeholder="Ej: Esta noche deja el móvil cargando fuera del dormitorio y coloca un libro en la mesilla."></textarea>
+            </label>
+            <label>
+              <span>Pasos accionables (uno por línea)</span>
+              <textarea id="newIdeaBullets" rows="3" placeholder="Reduce la fricción de los buenos hábitos a menos de 20 segundos&#10;Añade pasos extra a los hábitos que quieres frenar"></textarea>
             </label>
             <label>
               <span>Pregunta para Repaso Activo</span>
-              <input type="text" id="newIdeaQuestion" placeholder="¿Por qué estudiar solo casos de éxito induce a error?" />
+              <input type="text" id="newIdeaQuestion" placeholder="¿Por qué el diseño del entorno vence a la motivación?" />
             </label>
 
             <button type="submit" class="btn-primary">Guardar libro en mi librería</button>
@@ -250,7 +294,7 @@
           <span class="eyebrow">SOBERANÍA DE DATOS</span>
           <h2>Copia de seguridad y PKM</h2>
           <p class="muted-meta">
-            BentoDeep no usa servidores externos. Exporta tu biblioteca completa en JSON para moverla entre dispositivos o en Markdown para Obsidian y Notion.
+            Exporta tu biblioteca completa en JSON para moverla entre móvil y ordenador, o en Markdown para Obsidian y Notion.
           </p>
           <div class="backup-actions">
             <button class="btn-secondary full-w" id="exportJsonBtn">Exportar respaldo completo (.json)</button>
@@ -266,9 +310,10 @@
     </main>
   </div>
 
-  <!-- LECTOR DE LIBRO (MODAL DE ENFOQUE) -->
+  <!-- LECTOR DE LIBRO (BOTTOM-SHEET EN MÓVIL / MODAL EN ESCRITORIO) -->
   <div class="modal-backdrop" id="readerModal" aria-hidden="true">
     <div class="reader-shell" role="dialog" aria-modal="true" aria-labelledby="readerBookTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
       <header class="reader-topbar">
         <div class="reader-book-meta">
           <span class="reader-topic" id="readerTopic"></span>
@@ -277,12 +322,12 @@
         </div>
         <div class="reader-controls">
           <div class="audio-bar">
-            <button class="icon-btn" id="ttsPlayBtn" title="Escuchar idea (Audio local)">
+            <button class="icon-btn" id="ttsPlayBtn" title="Escuchar idea">
               <svg id="ttsPlayIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             </button>
-            <button class="btn-ghost-sm mono-counter" id="ttsSpeedBtn" title="Velocidad de lectura">1.0x</button>
+            <button class="btn-ghost-sm mono-counter" id="ttsSpeedBtn" title="Velocidad">1.0x</button>
           </div>
-          <span class="mono-counter" id="readerCardCounter">1 / 4</span>
+          <span class="mono-counter" id="readerCardCounter">1 / 3</span>
           <button class="icon-btn" id="closeReaderBtn" title="Cerrar (Esc)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
@@ -300,21 +345,21 @@
       <footer class="reader-footer">
         <button class="btn-secondary" id="prevIdeaBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
-          Anterior
+          <span class="btn-lbl-mobile">Anterior</span>
         </button>
 
         <div class="reader-mid-actions">
           <div class="stash-picker">
             <select id="readerStashSelect" class="select-input-sm" aria-label="Elegir Stash"></select>
-            <button class="btn-secondary" id="saveIdeaBtn">Guardar idea</button>
+            <button class="btn-secondary" id="saveIdeaBtn">Guardar</button>
           </div>
-          <button class="icon-btn" id="copyMdBtn" title="Copiar en Markdown con autor y fuente">
+          <button class="icon-btn" id="copyMdBtn" title="Copiar en Markdown">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           </button>
         </div>
 
         <button class="btn-primary" id="nextIdeaBtn">
-          Siguiente
+          <span class="btn-lbl-mobile">Siguiente</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
         </button>
       </footer>
@@ -333,16 +378,26 @@
       <div class="setting-row">
         <div>
           <strong>Mostrar contador diario (racha)</strong>
-          <p class="muted-meta">Desactívalo si prefieres leer sin presión ni gamificación.</p>
+          <p class="muted-meta">Desactívalo si prefieres leer sin presión.</p>
         </div>
         <input type="checkbox" id="toggleStreakCheck" class="toggle-switch" />
       </div>
       <div class="setting-row">
         <div>
           <strong>Avance automático en audio</strong>
-          <p class="muted-meta">Pasa automáticamente a la siguiente idea al terminar la narración.</p>
+          <p class="muted-meta">Pasa a la siguiente idea al terminar la narración.</p>
         </div>
         <input type="checkbox" id="toggleAutoAdvanceCheck" class="toggle-switch" />
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Animación de libros al iniciar</strong>
+          <p class="muted-meta">Muestra los volúmenes 3D volando al abrir la app.</p>
+        </div>
+        <input type="checkbox" id="toggleIntroCheck" class="toggle-switch" />
+      </div>
+      <div style="margin-top: 12px;">
+        <button class="btn-secondary full-w" id="replayIntroBtn">Ver animación de entrada ahora</button>
       </div>
     </div>
   </div>
@@ -350,7 +405,9 @@
   <!-- TOAST -->
   <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
 
+  <!-- Base de libros + soporte para paquetes extra opcionales -->
   <script src="data.js"></script>
+  <!-- Si añades packs extra (pack-1.js, pack-2.js...), enlázalos aquí encima de app.js -->
   <script src="app.js"></script>
 </body>
 </html>
