@@ -1256,3 +1256,27 @@ button {
   .reader-footer { padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); }
   .settings-dialog { border-radius: 22px 22px 0 0; }
 }
+/* LIBROS 3D MÁS GRANDES */
+.shelf-viewport {
+  height: 390px;
+}
+
+.book-3d {
+  width: 226px;
+  height: 316px;
+  margin-left: -113px;
+  margin-top: -166px;
+}
+
+@media (max-width: 768px) {
+  .shelf-viewport {
+    height: 345px;
+  }
+  .book-3d {
+    width: 204px;
+    height: 286px;
+    margin-left: -102px;
+    margin-top: -148px;
+  }
+}
+
