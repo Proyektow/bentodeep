@@ -408,3 +408,125 @@
     display: none;
   }
 }
+/* ==================== FIX MÓVIL: MODO LIBRO REAL ==================== */
+#readerModal .reader-shell {
+  width: 100%;
+  max-width: 100% !important;
+  overflow-x: clip;
+}
+
+#readerModal .reader-book-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+#readerModal .reader-book-meta h2,
+#readerModal .reader-topic,
+#readerModal .reader-author {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#readerModal .reader-controls {
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+#readerModal .idea-card {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+#readerModal .idea-paragraphs p {
+  margin: 0;
+  padding: 4px 8px;
+}
+
+@media (max-width: 768px) {
+  #readerModal .reader-shell::before {
+    width: 14px;
+  }
+
+  #readerModal .reader-topbar {
+    padding: calc(10px + env(safe-area-inset-top)) 12px 10px 16px;
+    gap: 8px;
+  }
+
+  #readerModal .reader-book-meta h2 {
+    font-size: 0.94rem;
+  }
+
+  #readerModal .reader-topic,
+  #readerModal .reader-author {
+    font-size: 0.68rem;
+  }
+
+  #readerModal .reader-controls .icon-btn,
+  #readerModal .book-aa-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.82rem;
+  }
+
+  #readerModal #ttsSpeedBtn {
+    padding: 4px 6px;
+    font-size: 0.7rem;
+  }
+
+  #readerModal #readerCardCounter {
+    display: none;
+  }
+
+  #readerModal .reader-body {
+    padding: calc(92px + env(safe-area-inset-top)) 16px calc(116px + env(safe-area-inset-bottom)) 20px;
+  }
+
+  #readerModal .reader-footer {
+    padding: 8px 10px calc(10px + env(safe-area-inset-bottom)) 14px;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+
+  #readerModal .reader-footer .btn-primary,
+  #readerModal .reader-footer .btn-secondary {
+    min-height: 38px;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+  }
+
+  #readerModal .reader-mid-actions {
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  #readerModal .stash-picker {
+    flex: 1;
+    min-width: 0;
+    gap: 5px;
+  }
+
+  #readerModal .select-input-sm {
+    width: 100%;
+    min-width: 0;
+    max-width: 112px;
+    padding: 7px 6px;
+    font-size: 0.74rem;
+  }
+
+  #readerModal .book-folio {
+    font-size: 0.64rem;
+    gap: 8px;
+  }
+
+  #readerModal .book-folio span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
