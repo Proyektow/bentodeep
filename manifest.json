@@ -1,0 +1,16 @@
+{
+  "name": "BentoDeep — Librería de Ideas",
+  "short_name": "BentoDeep",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0F1110",
+  "theme_color": "#0F1110",
+  "description": "Librería virtual 3D local-first de ideas clave, audio narrado y repaso activo.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230F1110'/%3E%3Crect x='36' y='36' width='52' height='52' rx='12' fill='%232E6F56'/%3E%3Crect x='104' y='36' width='52' height='52' rx='12' fill='%2329302C'/%3E%3Crect x='36' y='104' width='52' height='52' rx='12' fill='%2329302C'/%3E%3Crect x='104' y='104' width='52' height='52' rx='12' fill='%23E06D3B'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
