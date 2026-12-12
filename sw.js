@@ -1,10 +1,11 @@
-const CACHE_NAME = "bentodeep-v2";
+const CACHE_NAME = "bentodeep-v3";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./data.js",
   "./app.js",
+  "./pack-1.js",
   "./manifest.json"
 ];
 
