@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F1110" />
+  <meta name="description" content="BentoDeep — Librería virtual local-first de ideas clave, audio narrado y repaso activo." />
+  <title>BentoDeep — Librería de Ideas</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra superior Bento -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">BentoDeep</span>
+          <span class="brand-sub">LOCAL-FIRST LIBRARY</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-btn active" data-view="libreria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Librería</span>
+        </button>
+        <button class="nav-btn" data-view="stashes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span>Stashes</span>
+          <span class="nav-badge" id="stashCountBadge">0</span>
+        </button>
+        <button class="nav-btn" data-view="repaso">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span>Repaso</span>
+        </button>
+        <button class="nav-btn" data-view="crear">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Estudio</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="streak-pill" id="streakPill" title="Ideas leídas hoy (puedes ocultarlo en Ajustes)">
+          <span class="streak-dot"></span>
+          <span id="streakLabel">0 hoy</span>
+        </div>
+        <button class="icon-btn" id="themeToggleBtn" title="Cambiar tema (Grafito / Papel)" aria-label="Cambiar tema">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" title="Ajustes" aria-label="Ajustes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- VISTA 1: LIBRERÍA VIRTUAL 3D -->
+    <main class="view active" id="view-libreria">
+      <section class="bento-controls">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="searchInput" placeholder="Buscar libro, autor, concepto o tema..." autocomplete="off" />
+          <span class="kbd-hint">/</span>
+        </div>
+        <div class="topics-rail" id="topicsRail" role="tablist" aria-label="Filtrar por tema"></div>
+      </section>
+
+      <!-- Escenario 3D Cover-Flow -->
+      <section class="stage-card bento-panel">
+        <div class="stage-header">
+          <div>
+            <span class="eyebrow">LIBRERÍA VIRTUAL</span>
+            <h1 class="stage-title" id="stageCounter">18 volúmenes disponibles</h1>
+          </div>
+          <div class="stage-nav">
+            <button class="circle-btn" id="prevBookBtn" aria-label="Libro anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <span class="mono-counter" id="carouselIndexLabel">01 / 18</span>
+            <button class="circle-btn" id="nextBookBtn" aria-label="Libro siguiente">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="shelf-viewport" id="shelfViewport" tabindex="0" aria-label="Estantería interactiva 3D">
+          <div class="shelf-track" id="shelfTrack"></div>
+          <div class="shelf-ledge" aria-hidden="true"></div>
+        </div>
+
+        <!-- Inspector Bento del libro seleccionado -->
+        <div class="inspector-grid" id="bookInspector"></div>
+      </section>
+
+      <!-- Catálogo completo en cuadrícula -->
+      <section class="catalog-section">
+        <div class="section-head">
+          <h2>Estantería completa</h2>
+          <span class="muted-meta" id="catalogMeta">Haz clic en cualquier lomo o portada para enfocarlo</span>
+        </div>
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </section>
+    </main>
+
+    <!-- VISTA 2: MIS STASHES (COLECCIONES) -->
+    <main class="view" id="view-stashes">
+      <div class="bento-split">
+        <aside class="bento-panel stash-sidebar">
+          <div class="section-head">
+            <h2>Colecciones</h2>
+            <button class="btn-ghost-sm" id="newStashBtn">+ Nueva</button>
+          </div>
+          <div class="stash-list" id="stashList"></div>
+          <div class="stash-export-box">
+            <button class="btn-secondary full-w" id="exportStashesMdBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Exportar Stashes (.md)
+            </button>
+          </div>
+        </aside>
+        <section class="bento-panel stash-content">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">BIBLIOTECA PERSONAL</span>
+              <h2 id="activeStashTitle">Todas las ideas guardadas</h2>
+            </div>
+            <span class="mono-counter" id="activeStashCount">0 ideas</span>
+          </div>
+          <div class="saved-ideas-grid" id="savedIdeasGrid"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- VISTA 3: REPASO ACTIVO (FLASHCARDS 3D) -->
+    <main class="view" id="view-repaso">
+      <section class="bento-panel recall-container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">RETENCIÓN ACTIVA</span>
+            <h2>Repaso en tarjetas 3D</h2>
+          </div>
+          <div class="recall-filters">
+            <select id="recallSourceSelect" class="select-input">
+              <option value="all">Todos los libros</option>
+              <option value="stashes">Solo mis Stashes</option>
+            </select>
+            <span class="mono-counter" id="recallProgress">0 / 0</span>
+          </div>
+        </div>
+
+        <div class="flashcard-stage" id="flashcardStage">
+          <div class="flashcard" id="flashcardEl">
+            <div class="flashcard-face flashcard-front">
+              <div class="fc-meta" id="fcFrontMeta"></div>
+              <h3 class="fc-question" id="fcQuestion">Cargando pregunta...</h3>
+              <span class="fc-hint">Haz clic en la tarjeta o pulsa Espacio para girar</span>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <div class="fc-meta" id="fcBackMeta"></div>
+              <h3 class="fc-answer-title" id="fcAnswerTitle"></h3>
+              <p class="fc-answer-body" id="fcAnswerBody"></p>
+              <ul class="fc-answer-bullets" id="fcAnswerBullets"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="recall-actions">
+          <button class="btn-secondary" id="recallAgainBtn">Repasar después</button>
+          <button class="btn-primary" id="recallMasteredBtn">Lo domino</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- VISTA 4: ESTUDIO (CREAR LIBROS E IMPORTAR/EXPORTAR) -->
+    <main class="view" id="view-crear">
+      <div class="studio-grid">
+        <section class="bento-panel">
+          <span class="eyebrow">EDITOR LOCAL</span>
+          <h2>Añadir libro e ideas propias</h2>
+          <p class="muted-meta" style="margin-bottom: 1.25rem;">
+            Crea resúmenes de libros físicos, artículos o apuntes propios. Se guardan permanentemente en tu navegador.
+          </p>
+          <form id="createBookForm" class="form-stack">
+            <div class="form-row">
+              <label>
+                <span>Título del libro o fuente</span>
+                <input type="text" id="newBookTitle" required placeholder="Ej: El arte de pensar con claridad" />
+              </label>
+              <label>
+                <span>Autor</span>
+                <input type="text" id="newBookAuthor" required placeholder="Ej: Rolf Dobelli" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label>
+                <span>Tema</span>
+                <select id="newBookTopic" class="select-input"></select>
+              </label>
+              <label>
+                <span>Año</span>
+                <input type="number" id="newBookYear" value="2026" min="1400" max="2100" />
+              </label>
+              <label>
+                <span>Color de portada</span>
+                <select id="newBookAccent" class="select-input">
+                  <option value="#2E6F56">Verde Bosque</option>
+                  <option value="#E06D3B">Naranja Terracota</option>
+                  <option value="#3D5A80">Azul Pizarra</option>
+                  <option value="#8C3B3B">Burdeos Editorial</option>
+                  <option value="#7A6A4F">Ocre Archivo</option>
+                  <option value="#4A5568">Grafito Acero</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              <span>Sinopsis breve</span>
+              <textarea id="newBookSummary" rows="2" required placeholder="¿Qué problema resuelve este libro en dos líneas?"></textarea>
+            </label>
+
+            <div class="divider"></div>
+            <span class="eyebrow">PRIMERA IDEA CLAVE</span>
+            <label>
+              <span>Titular de la idea</span>
+              <input type="text" id="newIdeaTitle" required placeholder="Ej: El sesgo de supervivencia distorsiona el éxito" />
+            </label>
+            <label>
+              <span>Desarrollo</span>
+              <textarea id="newIdeaBody" rows="3" required placeholder="Explica la idea con rigor y sin relleno..."></textarea>
+            </label>
+            <label>
+              <span>Puntos accionables (uno por línea)</span>
+              <textarea id="newIdeaBullets" rows="3" placeholder="Analiza los proyectos que fallaron, no solo los ganadores&#10;Pregunta siempre qué datos faltan en la muestra"></textarea>
+            </label>
+            <label>
+              <span>Pregunta para Repaso Activo</span>
+              <input type="text" id="newIdeaQuestion" placeholder="¿Por qué estudiar solo casos de éxito induce a error?" />
+            </label>
+
+            <button type="submit" class="btn-primary">Guardar libro en mi librería</button>
+          </form>
+        </section>
+
+        <section class="bento-panel backup-panel">
+          <span class="eyebrow">SOBERANÍA DE DATOS</span>
+          <h2>Copia de seguridad y PKM</h2>
+          <p class="muted-meta">
+            BentoDeep no usa servidores externos. Exporta tu biblioteca completa en JSON para moverla entre dispositivos o en Markdown para Obsidian y Notion.
+          </p>
+          <div class="backup-actions">
+            <button class="btn-secondary full-w" id="exportJsonBtn">Exportar respaldo completo (.json)</button>
+            <label class="btn-secondary full-w file-btn">
+              Importar respaldo (.json)
+              <input type="file" id="importJsonInput" accept="application/json" hidden />
+            </label>
+            <button class="btn-ghost-sm full-w danger-text" id="resetDataBtn">Restablecer datos de fábrica</button>
+          </div>
+          <div class="stats-mini-grid" id="libraryStatsGrid"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- LECTOR DE LIBRO (MODAL DE ENFOQUE) -->
+  <div class="modal-backdrop" id="readerModal" aria-hidden="true">
+    <div class="reader-shell" role="dialog" aria-modal="true" aria-labelledby="readerBookTitle">
+      <header class="reader-topbar">
+        <div class="reader-book-meta">
+          <span class="reader-topic" id="readerTopic"></span>
+          <h2 id="readerBookTitle"></h2>
+          <span class="reader-author" id="readerBookAuthor"></span>
+        </div>
+        <div class="reader-controls">
+          <div class="audio-bar">
+            <button class="icon-btn" id="ttsPlayBtn" title="Escuchar idea (Audio local)">
+              <svg id="ttsPlayIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </button>
+            <button class="btn-ghost-sm mono-counter" id="ttsSpeedBtn" title="Velocidad de lectura">1.0x</button>
+          </div>
+          <span class="mono-counter" id="readerCardCounter">1 / 4</span>
+          <button class="icon-btn" id="closeReaderBtn" title="Cerrar (Esc)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="reader-progress-track">
+        <div class="reader-progress-fill" id="readerProgressFill"></div>
+      </div>
+
+      <div class="reader-body" id="readerBody">
+        <article class="idea-card" id="ideaCardEl"></article>
+      </div>
+
+      <footer class="reader-footer">
+        <button class="btn-secondary" id="prevIdeaBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+          Anterior
+        </button>
+
+        <div class="reader-mid-actions">
+          <div class="stash-picker">
+            <select id="readerStashSelect" class="select-input-sm" aria-label="Elegir Stash"></select>
+            <button class="btn-secondary" id="saveIdeaBtn">Guardar idea</button>
+          </div>
+          <button class="icon-btn" id="copyMdBtn" title="Copiar en Markdown con autor y fuente">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+
+        <button class="btn-primary" id="nextIdeaBtn">
+          Siguiente
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODAL DE AJUSTES -->
+  <div class="modal-backdrop" id="settingsModal" aria-hidden="true">
+    <div class="settings-dialog bento-panel" role="dialog" aria-modal="true">
+      <div class="section-head">
+        <h2>Ajustes</h2>
+        <button class="icon-btn" id="closeSettingsBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Mostrar contador diario (racha)</strong>
+          <p class="muted-meta">Desactívalo si prefieres leer sin presión ni gamificación.</p>
+        </div>
+        <input type="checkbox" id="toggleStreakCheck" class="toggle-switch" />
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Avance automático en audio</strong>
+          <p class="muted-meta">Pasa automáticamente a la siguiente idea al terminar la narración.</p>
+        </div>
+        <input type="checkbox" id="toggleAutoAdvanceCheck" class="toggle-switch" />
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
