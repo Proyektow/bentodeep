@@ -1,4 +1,4 @@
-const CACHE_NAME = "bentodeep-v5";
+const CACHE_NAME = "bentodeep-v6";
 const ASSETS = [
   "./",
   "./index.html",
@@ -8,7 +8,9 @@ const ASSETS = [
   "./pack-2.js",
   "./pack-3.js",
   "./app.js",
-  "./manifest.json"
+  "./manifest.json",
+  "./book-mode.css",
+  "./book-mode.js"
 ];
 
 self.addEventListener("install", event => {
